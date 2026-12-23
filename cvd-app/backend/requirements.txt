@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+python-multipart
+transformers==5.21.0
+opencv-python-headless
+numpy
+pillow
+huggingface_hub

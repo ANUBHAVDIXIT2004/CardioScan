@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+model/*.pt
+.cache/
+.vscode/
+*.pem
+*.key

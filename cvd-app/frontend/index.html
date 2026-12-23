@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVD check from an ECG image</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="#c8354e" stroke-width="2" aria-hidden="true"><path d="M0 11h9l3-8 5 15 4-11 2 4h11"/></svg>CardioScan
+ <nav><a href="#check">Check ECG</a><a href="#detect">Results explained</a><a href="#care">Heart care</a></nav>
+</header>
+<div class="hero">
+ <svg class="beat" style="width:56px;transform-origin:center" viewBox="0 0 24 22" fill="#fff" aria-hidden="true"><path d="M12 21C5 15 1 11 1 7a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-4 8-11 14z"/></svg>
+ <h1>Check an ECG image for heart disease</h1>
+ <p>Upload a photo or scan of an ECG report and let deep learning read it.</p>
+ <svg viewBox="0 0 600 80" fill="none" stroke="#fff" stroke-width="2.5" aria-hidden="true"><path class="trace" pathLength="100" d="M0 45h70l10-8 10 8h20l8 8 10-48 10 62 8-22h24q14-24 28 0h82l10-8 10 8h20l8 8 10-48 10 62 8-22h24q14-24 28 0h112"/></svg>
+</div>
+<main>
+ <div class="cols" id="check">
+  <section>
+   <h2>ECG image</h2>
+   <label id="drop">
+    <input type="file" id="file" accept="image/png,image/jpeg">
+    <span id="hint">Drop a JPG or PNG here, or click to choose</span>
+    <img id="preview" alt="Selected ECG" hidden>
+   </label>
+   <button id="go" disabled>Analyze ECG</button>
+  </section>
+  <section aria-live="polite">
+   <h2>Result</h2>
+   <div id="result">No ECG analyzed yet</div>
+   <p id="note">Choose an image, then select Analyze ECG.</p>
+  </section>
+ </div>
+ <div class="about">
+ <h1 id="detect">What it can detect</h1>
+ <p>Four results. Drawings are simplified; photos are real ECG traces.</p>
+ <div class="tiles">
+  <section><img class="shot" src="images/normal.jpg" alt="ECG example: Normal" onload="this.nextElementSibling.remove()" onerror="this.remove()"><svg viewBox="0 0 200 60" aria-hidden="true"><path d="M0 40h15q6-10 12 0h8l4 5 5-35 5 38 4-8h12q9-16 18 0h29q6-10 12 0h8l4 5 5-35 5 38 4-8h12q9-16 18 0h17"/></svg><h2>Normal</h2><p>A regular rhythm with the expected wave shapes.</p></section>
+  <section><img class="shot" src="images/abnormal.jpg" alt="ECG example: Abnormal heartbeat" onload="this.nextElementSibling.remove()" onerror="this.remove()"><svg viewBox="0 0 200 60" aria-hidden="true"><path d="M0 40h20l4 5 5-35 5 38 4-8h15l4 5 5-35 5 38 4-8h60l4 5 5-35 5 38 4-8h43"/></svg><h2>Abnormal heartbeat</h2><p>An irregular rhythm, with beats coming early or late.</p></section>
+  <section><img class="shot" src="images/history.jpg" alt="ECG example: History of MI" onload="this.nextElementSibling.remove()" onerror="this.remove()"><svg viewBox="0 0 200 60" aria-hidden="true"><path d="M0 30h40l6 25 7-35 6 14h20q10 12 20 0h30l6 25 7-35 6 14h20q10 12 20 0h12"/></svg><h2>History of MI</h2><p>Signs left by an earlier heart attack, such as deep Q waves.</p></section>
+  <section><img class="shot" src="images/mi.jpg" alt="ECG example: Heart attack (MI)" onload="this.nextElementSibling.remove()" onerror="this.remove()"><svg viewBox="0 0 200 60" aria-hidden="true"><path d="M0 45h35l5 4 6-39 6 30q18-22 34 5h25l5 4 6-39 6 30q18-22 34 5h38"/></svg><h2>Heart attack (MI)</h2><p>Changes such as a raised ST segment. Needs urgent care.</p></section>
+ </div>
+ <h1 id="care">Keep your heart healthy</h1>
+ <p>Small daily habits lower the risk of heart disease. Eat more fruit, vegetables and whole grains, and less salt and fried food. Aim for at least 150 minutes of brisk activity a week. Avoid tobacco, sleep well, and get your blood pressure, sugar and cholesterol checked.</p>
+ <div class="tiles">
+<figure><svg viewBox="0 0 120 90" role="img" aria-label="Your heart"><path d="M60 82C35 64 18 50 18 32a21 21 0 0 1 42-8 21 21 0 0 1 42 8c0 18-17 32-42 50z" fill="#c8354e"/><path d="M10 45h30l7-12 10 28 9-36 8 20h36" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Your heart</figcaption></figure>
+<figure><svg viewBox="0 0 120 90" role="img" aria-label="Eat well"><path d="M60 30c-20-14-42 0-36 26 5 24 22 34 36 24 14 10 31 0 36-24 6-26-16-40-36-26z" fill="#c8354e"/><path d="M60 28q0-14 10-20" fill="none" stroke="#4a0d24" stroke-width="5"/><path d="M62 18q-18 2-20-12 18-2 20 12z" fill="#3f9b5f"/></svg><figcaption>Eat well</figcaption></figure>
+<figure><svg viewBox="0 0 120 90" role="img" aria-label="Stay active"><circle cx="68" cy="14" r="9" fill="#c8354e"/><path d="M62 28L50 50l18 12-6 22M50 50L36 68H18M60 32L42 30 30 42M60 32l12 16h18" fill="none" stroke="#c8354e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption>Stay active</figcaption></figure>
+<figure><svg viewBox="0 0 120 90" role="img" aria-label="Doctor’s check"><path d="M30 10v24a22 22 0 0 0 44 0V10M52 56v8a20 20 0 0 0 40 0V54" fill="none" stroke="#4a0d24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="42" r="12" fill="#c8354e"/><circle cx="92" cy="42" r="5" fill="#fff"/><circle cx="30" cy="10" r="5" fill="#c8354e"/><circle cx="74" cy="10" r="5" fill="#c8354e"/></svg><figcaption>Doctor’s check</figcaption></figure>
+ </div>
+ <p><strong>Chest pain, breathlessness or sudden sweating? Call 112 or go to a hospital at once. Do not wait for an app.</strong></p>
+ <p>Trained on 649 ECG images. Accuracy was 98% on 140 test images, which does not show how it performs in a clinic.</p>
+ </div>
+ <footer>For research and education only. This is not a medical diagnosis. Please consult a cardiologist.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
